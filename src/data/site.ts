@@ -3,8 +3,6 @@
  * Edit here — no copy lives inside components.
  */
 
-// ─── FILL THESE IN ────────────────────────────────────────────────────────────
-// Placeholders. Replace with your real profile URLs before deploying.
 export const PROFILE_URLS = {
   github: 'https://github.com/BroshLee',
   linkedin: 'https://www.linkedin.com/in/ankit-saklani-269730193/',
@@ -14,70 +12,69 @@ export const PROFILE_URLS = {
 // Public by design — it ships in the page source, so it isn't a secret.
 // Submissions are delivered to the address this key was registered against.
 export const CONTACT_FORM_KEY = 'ed3bbe4f-57a1-4f23-954b-84a7d39d151a';
-// ──────────────────────────────────────────────────────────────────────────────
 
 export const person = {
   name: 'Ankit Saklani',
   firstName: 'Ankit',
   role: 'Software Developer',
-  headline: 'Backend & Distributed Systems Engineer',
+  headline: 'Backend Engineer — Go · Python · Distributed Data Systems',
   location: 'Delhi, India',
   timezone: 'IST · UTC+5:30',
   email: 'saklanis960@gmail.com',
   resumePath: '/Ankit-Saklani-Resume.pdf',
   available: true,
-  availabilityNote: 'Open to backend & platform engineering roles',
+  availabilityNote: 'Open to backend, platform and LLM infrastructure roles',
   // Used for <meta description>, JSON-LD and social cards.
   metaDescription:
-    'Ankit Saklani — Software Developer specialising in Golang, Node.js and Laravel backends. Microservices, distributed caching, database optimisation, observability and LLM/RAG systems.',
+    'Ankit Saklani — Backend engineer working in Go, Python and PHP/Laravel on data-intensive systems: ClickHouse analytics at 100M+ rows, Redis-backed services, and self-hosted LLM inference APIs.',
 };
 
 export const hero = {
-  eyebrow: 'Software Developer · Delhi, India',
+  eyebrow: 'Backend Engineer · Delhi, India',
   // Rendered as three lines with the middle word emphasised in serif italic.
   titleLines: ['I build backends', 'that stay fast', 'under pressure'],
   emphasis: 'fast',
   intro:
-    'Backend engineer with 3+ years building microservices and RESTful APIs in Golang, Node.js and Laravel. I work on the parts users never see — caching layers, query plans, load balancing and observability — so the parts they do see stay quick.',
+    'Backend engineer with ~3 years on production systems in Go, Python and PHP/Laravel, currently in programmatic advertising. Most of my work is data-intensive and unglamorous: analytics tables with hundreds of millions of rows, Redis-backed lookup services on the request path, and schema migrations on live systems that nobody is supposed to notice.',
   stats: [
-    { value: '3+', label: 'Years building backends' },
-    { value: '5', label: 'Core languages shipped' },
-    { value: '3', label: 'Engineering teams' },
-    { value: 'Go', label: 'Primary stack today' },
+    { value: '~3', label: 'Years building backends' },
+    { value: '100M+', label: 'Rows per analytics table' },
+    { value: '4', label: 'Languages shipped to production' },
+    { value: 'Go', label: 'Primary service language' },
   ],
 };
 
 export const about = {
   paragraphs: [
-    'I’m a Software Developer based in Delhi, currently at Z1 Tech in Gurugram, where I architect microservices-based backend systems in Golang and Laravel. Most of my work sits at the layer where correctness meets latency: designing APIs that hold up under load, tuning MySQL query plans, and building distributed caching so the database isn’t doing work it doesn’t need to.',
-    'My path into backend work ran through full-stack product teams. I started at Globiance Intelliweb building enterprise applications in Python and PHP/Laravel, moved through API and payments work at Ajath Infotech, and have spent the last two years going deep on distributed systems — Redis clustering, gRPC services, Nginx load balancing, auto-scaling, and an observability stack that made incidents diagnosable instead of mysterious.',
-    'More recently I’ve been building with LLMs as infrastructure rather than novelty: integrating OpenAI and Claude APIs into internal engineering workflows to remove repetitive work, and building a Retrieval-Augmented Generation pipeline on a vector database for semantic search and context-aware answers.',
+    'I’m a backend developer based in Delhi, currently at Z1 Tech in Gurugram working on VDO, a programmatic video advertising platform. My work sits where correctness meets scale: moving reporting onto new ClickHouse schemas across tables holding hundreds of millions of rows, pulling request-path logic out of a legacy PHP monolith into a dedicated Go service, and porting production Laravel modules between dashboard versions without disturbing the permissions and validation rules people already depend on.',
+    'That last part is most of the job, honestly. A migration that technically works but quietly changes a business rule is a failed migration. I spend a lot of time reading existing behaviour before replacing it, and I treat “no regressions” as the actual deliverable rather than a nice-to-have alongside it.',
+    'Outside work I build with LLMs as infrastructure rather than novelty. I’ve written a self-hosted inference API in FastAPI that streams tokens, persists conversations asynchronously and tracks per-request cost; a CPU-only supervised fine-tuning pipeline teaching a small open model the AdTech vocabulary general-purpose models get wrong; and a hybrid assistant architecture that resolves known questions through ordinary business logic and only escalates genuinely ambiguous input to a model.',
   ],
   pillars: [
     {
-      title: 'Performance is a design decision',
-      body: 'Indexes, connection pooling and cache topology get decided before the first endpoint ships — not bolted on after a latency alert.',
+      title: 'A good migration is invisible',
+      body: 'Porting four production modules between dashboard versions means preserving every permission check and validation rule. If users can tell it happened, something went wrong.',
     },
     {
-      title: 'Systems should explain themselves',
-      body: 'Structured logging, metrics and alerting are part of the feature. If you can’t see it failing, you can’t fix it quickly.',
+      title: 'Storage shape ≠ presentation shape',
+      body: 'Moving an analytics column from Date to DateTime changed what the warehouse stores, not what the dashboard shows. Keeping those two concerns separate is what made the migration safe.',
     },
     {
-      title: 'Resilience over optimism',
-      body: 'JWT auth, rate limiting and circuit breakers assume dependencies will fail, because eventually they all do.',
+      title: 'Pull the hot path out',
+      body: 'Targeting and allowed-URL resolution didn’t belong inside a legacy PHP endpoint. A small Go service reading config from Redis gave it a boundary, a stack and a failure mode of its own.',
     },
     {
-      title: 'Code others can own',
-      body: 'Design patterns, review culture and real test coverage — I’ve mentored juniors on exactly this and it compounds.',
+      title: 'Let the model earn its place',
+      body: 'Most questions in a product have deterministic answers. Routing those through business logic and reserving the LLM for genuine ambiguity contains both cost and hallucination surface.',
     },
   ],
   facts: [
     { k: 'Based in', v: 'Delhi, India' },
     { k: 'Working hours', v: 'IST · UTC+5:30' },
-    { k: 'Primary stack', v: 'Golang · Node.js · Laravel' },
-    { k: 'Focus', v: 'Microservices · Caching · LLM systems' },
+    { k: 'Primary stack', v: 'Go · Python · Laravel' },
+    { k: 'Focus', v: 'Data-intensive backends · LLM infrastructure' },
+    { k: 'Domain', v: 'AdTech — programmatic video' },
     { k: 'Education', v: 'MCA, Graphic Era Hill University' },
-    { k: 'Open to', v: 'Backend & platform engineering roles' },
   ],
 };
 
@@ -94,43 +91,91 @@ export const skillGroups: SkillGroup[] = [
     id: 'languages',
     layer: 'Languages',
     caption: 'What I write day to day',
-    items: ['Golang', 'Node.js', 'Python', 'PHP', 'JavaScript', 'SQL', 'HTML', 'CSS'],
-  },
-  {
-    id: 'edge',
-    layer: 'Edge & Traffic',
-    caption: 'Before a request reaches application code',
-    items: ['Nginx', 'Load Balancing', 'Auto-scaling', 'Rate Limiting', 'JWT Authentication', 'Circuit Breakers'],
+    items: ['Go', 'Python', 'PHP', 'JavaScript', 'SQL', 'HTML', 'CSS'],
   },
   {
     id: 'services',
     layer: 'Services & APIs',
     caption: 'How the system is decomposed',
-    items: ['Microservices Architecture', 'RESTful APIs', 'gRPC', 'SOAP', 'Gin', 'FastAPI', 'Laravel', 'Message Queues'],
+    items: [
+      'FastAPI',
+      'Laravel',
+      'Node.js',
+      'RESTful APIs',
+      'WebSockets',
+      'Server-Sent Events',
+      'async/await',
+      'Service extraction',
+    ],
   },
   {
     id: 'data',
     layer: 'Data & Caching',
     caption: 'Where state lives and how it stays fast',
-    items: ['MySQL', 'PostgreSQL', 'Redis', 'Redis Clustering', 'MongoDB', 'Query Optimization', 'Database Design', 'Read Replicas', 'Connection Pooling'],
+    items: [
+      'ClickHouse',
+      'MySQL',
+      'PostgreSQL',
+      'Redis',
+      'SQLAlchemy',
+      'AsyncPG',
+      'Alembic',
+      'Query optimisation',
+      'Schema migration',
+      'Indexing',
+    ],
   },
   {
     id: 'ai',
     layer: 'AI & LLM Systems',
-    caption: 'Applied, in production workflows',
-    items: ['LLM API Integration', 'OpenAI', 'Claude', 'Retrieval-Augmented Generation', 'Vector Databases', 'Semantic Search', 'Prompt Engineering'],
+    caption: 'Serving, tuning and evaluating models',
+    items: [
+      'LLM serving',
+      'Streaming inference',
+      'Supervised fine-tuning',
+      'Tokenisation',
+      'Dataset preparation & validation',
+      'Model evaluation',
+      'Embeddings',
+      'RAG',
+      'Hugging Face',
+      'Ollama',
+      'OpenAI / Claude / Gemini APIs',
+    ],
+  },
+  {
+    id: 'domain',
+    layer: 'AdTech Domain',
+    caption: 'Vocabulary you can’t pick up from docs alone',
+    items: [
+      'Prebid & header bidding',
+      'VAST',
+      'SSPs',
+      'Google MCM',
+      'Demand partners',
+      'CPM floors',
+      'Ad-unit / geo / device targeting',
+    ],
   },
   {
     id: 'ops',
     layer: 'Delivery & Operations',
     caption: 'Getting it out and keeping it healthy',
-    items: ['Git', 'CI/CD', 'Docker', 'Linux', 'Observability', 'Structured Logging', 'Metrics Collection', 'Alerting', 'Postman'],
+    items: ['Git', 'Linux', 'Docker', 'Nginx', 'Postman'],
   },
   {
     id: 'foundations',
     layer: 'Foundations',
     caption: 'The reasoning underneath the tools',
-    items: ['System Design', 'Distributed Systems', 'Caching Strategies', 'Design Patterns', 'OOP', 'Code Review', 'Mentoring'],
+    items: [
+      'System design',
+      'Distributed systems',
+      'Caching strategies',
+      'Backward compatibility',
+      'Design patterns',
+      'OOP',
+      'Code review',
+    ],
   },
 ];
 
@@ -157,18 +202,17 @@ export const experience: Job[] = [
     period: 'Jul 2024 — Present',
     current: true,
     summary:
-      'Architecting microservices-based backend systems and the caching, scaling and observability layers around them.',
+      'Backend work on VDO, a programmatic video advertising platform — analytics at scale, service extraction and production migrations.',
     bullets: [
-      'Architected microservices-based backend systems using Golang and Laravel, improving API response time through Redis caching, connection pooling and database indexing optimisation.',
-      'Engineered RESTful APIs with JWT authentication, rate limiting and circuit breakers, achieving high uptime and low-latency performance.',
-      'Optimised MySQL query performance through strategic indexing, query refactoring and read replica implementation, reducing database load and improving throughput.',
-      'Designed and deployed horizontally scalable services with Nginx load balancing and auto-scaling, handling traffic spikes without degradation.',
-      'Built a distributed caching layer using Redis clustering, reducing database hits and improving overall system performance.',
-      'Implemented an observability stack with structured logging, metrics collection and alerting, reducing mean time to resolution (MTTR).',
-      'Integrated LLM APIs (OpenAI / Claude) into internal engineering workflows to automate repetitive tasks and improve development efficiency.',
-      'Collaborated with cross-functional teams, consistently delivering features ahead of schedule through efficient system design and code reviews.',
+      'Migrated the VDO dashboard from V2 to V3 (PHP 8.1 / Laravel / MySQL), porting the Publisher Management, Reporting, Action Logs and Manage Ads modules while preserving existing role-based permissions, validation rules and session behaviour — no regressions to production business logic.',
+      'Moved reporting onto a new ClickHouse schema (pixel_stats_v9 → v10), changing the time column from Date to DateTime across tables of hundreds of millions of rows, and kept dashboards and CSV exports on date-level granularity by separating storage representation from user-facing output.',
+      'Built a standalone Go HTTP service for ad targeting and allowed-URL resolution, reading publisher configuration and CPM floor data from Redis — moving a request-path dependency out of a legacy PHP endpoint into a dedicated service.',
+      'Replaced hardcoded audit-action identifiers scattered across the codebase with a reusable Laravel trait that resolves action names against a central ActionMaster table, making action logging consistent across modules.',
+      'Tuned MySQL read paths through targeted indexing and query refactoring, and cached configuration and lookup data in Redis to cut repeat database hits.',
+      'Worked across the AdTech stack end to end: SSPs, Prebid header bidding, VAST, Google MCM, demand partners, CPM floors, and ad-unit / geo / device targeting rules.',
+      'Integrated OpenAI and Claude APIs into internal engineering workflows to automate repetitive development tasks.',
     ],
-    stack: ['Golang', 'Laravel', 'Redis', 'MySQL', 'Nginx', 'gRPC', 'LLM APIs'],
+    stack: ['Go', 'Laravel', 'PHP 8.1', 'ClickHouse', 'MySQL', 'Redis', 'LLM APIs'],
   },
   {
     company: 'Ajath Infotech Pvt Ltd',
@@ -180,25 +224,9 @@ export const experience: Job[] = [
     summary: 'Backend API development for web platforms, with a focus on payments and real-time delivery.',
     bullets: [
       'Developed backend APIs using Node.js and Laravel for web platforms, implementing efficient data serialisation to reduce payload size.',
-      'Integrated payment gateways and real-time notification systems, improving overall user engagement.',
-      'Designed and delivered backend services with a focus on clean API structure and maintainable application logic.',
+      'Integrated payment gateways and real-time notification systems into customer-facing products.',
     ],
     stack: ['Node.js', 'Laravel', 'REST APIs', 'Payment Gateways'],
-  },
-  {
-    company: 'Globiance Intelliweb',
-    role: 'Software Developer',
-    location: 'Dehradun, India',
-    start: '2023-01',
-    end: '2023-10',
-    period: 'Jan 2023 — Oct 2023',
-    summary: 'Enterprise web applications, access control and asynchronous processing — plus mentoring the juniors on the team.',
-    bullets: [
-      'Built enterprise web applications using Python and PHP/Laravel, implementing role-based access control (RBAC) and session management.',
-      'Designed an asynchronous task processing system using message queues, improving application responsiveness and user experience.',
-      'Mentored junior developers on system design, design patterns and code quality best practices.',
-    ],
-    stack: ['Python', 'PHP', 'Laravel', 'Message Queues', 'RBAC'],
   },
 ];
 
@@ -216,56 +244,95 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'rag',
-    title: 'RAG-Based Q&A System',
+    id: 'clickhouse-migration',
+    title: 'ClickHouse Reporting Migration',
+    kind: 'Professional work',
+    tagline: 'Changing the time column on tables of hundreds of millions of rows',
+    problem:
+      'Ad analytics reporting ran on a ClickHouse schema whose time column was a plain Date. Supporting finer-grained reporting meant moving to DateTime — across tables holding hundreds of millions of rows, while existing dashboards and CSV exports kept expecting date-level output.',
+    approach:
+      'Migrated reporting from pixel_stats_v9 to v10 with the column type changed at the storage layer, then deliberately kept the presentation layer unchanged: queries aggregate up to date granularity where the interface expects a date, so the richer underlying data is available without rewriting every consumer.',
+    outcome:
+      'The warehouse gained datetime resolution for future reporting while dashboards and exports carried on producing exactly what they produced before — the migration was invisible to the people using it.',
+    stack: ['ClickHouse', 'PHP 8.1', 'Laravel', 'SQL', 'Schema Migration'],
+  },
+  {
+    id: 'go-targeting',
+    title: 'Go Targeting Service',
+    kind: 'Professional work',
+    tagline: 'Lifting a request-path dependency out of a legacy PHP monolith',
+    problem:
+      'Ad targeting and allowed-URL resolution lived inside a legacy PHP endpoint on the serving path, coupled to the rest of the monolith with no boundary of its own and no way to scale or fail independently.',
+    approach:
+      'Built a standalone Go HTTP service that owns targeting and allowed-URL resolution, reading publisher configuration and CPM floor data straight from Redis and exchanging JSON with the rest of the platform. Scoped the service deliberately narrowly so it could be reasoned about and swapped in without a wider rewrite.',
+    outcome:
+      'A hot path now has its own service boundary, its own runtime and its own failure mode — and a concrete migration route off the legacy endpoint rather than a plan to rewrite everything at once.',
+    stack: ['Go', 'Redis', 'HTTP APIs', 'JSON', 'Linux'],
+  },
+  {
+    id: 'vdo-v3',
+    title: 'VDO Dashboard V2 → V3 Migration',
+    kind: 'Professional work',
+    tagline: 'Porting four production modules without changing what they do',
+    problem:
+      'Core modules of an ad-tech dashboard — Publisher Management, Reporting, Action Logs, Manage Ads — needed to move from V2 to V3. Years of accumulated business rules, role checks and validation behaviour were load-bearing, and largely undocumented.',
+    approach:
+      'Read existing behaviour before replacing it, ported module by module through the ORM rather than raw SQL, and resisted unrelated refactoring along the way. Replaced scattered hardcoded audit-action identifiers with a reusable Laravel trait resolving action names against a central ActionMaster table.',
+    outcome:
+      'Four modules landed on V3 with role-based permissions, validations and session behaviour intact, and action logging became consistent across the codebase instead of being redefined in each module.',
+    stack: ['PHP 8.1', 'Laravel', 'MySQL', 'Redis', 'ORM'],
+  },
+  {
+    id: 'llm-api',
+    title: 'Local LLM Inference API',
     kind: 'Personal project',
-    tagline: 'Retrieval-Augmented Generation over a vector database',
+    tagline: 'A self-hosted inference backend with streaming and cost accounting',
     problem:
-      'Language models answer confidently from training data alone, which makes them unreliable against a private, changing document set.',
+      'Building on hosted LLM APIs means handing over both your data and your cost model. I wanted to understand what an inference service actually consists of by building the whole backend myself.',
     approach:
-      'Built a Retrieval-Augmented Generation pipeline: documents are chunked and embedded into a vector database, a query is embedded and matched by semantic similarity, and the retrieved context is composed into the prompt before it reaches the model.',
+      'Wrote a FastAPI service exposing /generate and /chat over models running locally through Ollama — Llama 3.2 3B, Gemma, DeepSeek-Coder, nomic-embed-text — with token-by-token streaming and API-key auth. Persistence is fully async on PostgreSQL via SQLAlchemy and AsyncPG, with Alembic migrations, Pydantic validation, paginated history and a 20-message rolling context window per session.',
     outcome:
-      'Answers are grounded in the actual source material rather than model memory, and semantic search surfaces relevant passages that keyword matching misses entirely.',
-    stack: ['Python', 'Vector Database', 'LLM APIs', 'Semantic Search', 'Prompt Engineering'],
+      'A reusable local inference backend that records per-request token usage and generation latency, making throughput and cost directly comparable across models and prompt strategies.',
+    stack: ['Python 3.10', 'FastAPI', 'Ollama', 'PostgreSQL', 'SQLAlchemy', 'AsyncPG', 'Alembic', 'Pydantic'],
   },
   {
-    id: 'microservices',
-    title: 'High-Performance Microservices Platform',
-    kind: 'Professional work',
-    tagline: 'Distributed Golang architecture built for low latency',
+    id: 'finetune',
+    title: 'Domain-Specific LLM Fine-Tuning',
+    kind: 'Personal project',
+    tagline: 'Teaching a small open model the AdTech vocabulary — on CPU only',
     problem:
-      'A monolithic request path meant every read hit the primary database, and traffic spikes degraded response times across unrelated features.',
+      'General-purpose models answer AdTech questions imprecisely. Prebid, VAST, SSPs, demand partners and targeting rules carry specific meanings that a model trained on the open web approximates rather than knows. I also wanted to do this without a GPU.',
     approach:
-      'Designed a distributed architecture in Golang with services communicating over gRPC, a Redis cluster providing a shared caching layer, connection pooling on the database side, and Nginx load balancing with auto-scaling in front.',
+      'Built a supervised fine-tuning pipeline on a prompt/completion dataset drawn from real domain documentation, with separate scripts for dataset preparation, tokenisation validation, training and evaluation. The validation harness caught zero-length completion labels that would otherwise have silently trained the model against empty targets.',
     outcome:
-      'Database hits dropped sharply, services scaled horizontally through traffic spikes without degradation, and failures stayed contained to the service that caused them.',
-    stack: ['Golang', 'gRPC', 'Redis Clustering', 'MySQL', 'Nginx', 'Docker'],
+      'A working CPU-only training and evaluation loop that compares base against fine-tuned checkpoints, plus a concrete understanding of where model size, sequence length and batch configuration trade against hardware you actually have.',
+    stack: ['Python', 'Hugging Face', 'Tokenizers', 'GGUF', 'CPU-only training'],
   },
   {
-    id: 'observability',
-    title: 'Production Observability Stack',
-    kind: 'Professional work',
-    tagline: 'Making incidents diagnosable instead of mysterious',
+    id: 'hybrid-assistant',
+    title: 'Hybrid LLM Q&A Assistant',
+    kind: 'Personal project',
+    tagline: 'An architecture that reaches for the model last, not first',
     problem:
-      'Incidents were being detected by users rather than by the system, and debugging meant reading unstructured logs after the fact.',
+      'The default design for a product assistant sends every question to an LLM. That is expensive, slow, and hallucinates on questions the application could answer exactly from its own data.',
     approach:
-      'Implemented structured logging with consistent request context, metrics collection across service boundaries, and alerting tuned to symptoms users actually feel rather than raw resource thresholds.',
+      'Designed a FastAPI service that classifies incoming questions first: known questions resolve through deterministic business logic, and only genuinely ambiguous or open-ended input escalates to Gemini. Responses stream over Server-Sent Events, Redis holds session and temporary state, and model-facing code stays separated from business logic.',
     outcome:
-      'Measurably reduced mean time to resolution (MTTR) — problems now surface with enough context attached to act on immediately.',
-    stack: ['Golang', 'Structured Logging', 'Metrics', 'Alerting', 'Linux'],
+      'An architecture where LLM spend and hallucination surface scale with how unusual the question is, rather than with traffic. Currently at design and prototype stage, with the streaming endpoints built.',
+    stack: ['FastAPI', 'Python', 'PostgreSQL', 'Redis', 'Gemini', 'SSE'],
   },
   {
-    id: 'llm-workflows',
-    title: 'LLM-Assisted Engineering Workflows',
-    kind: 'Professional work',
-    tagline: 'Internal tooling that removes repetitive engineering work',
+    id: 'deep-drop',
+    title: 'Deep Drop — Real-Time Multiplayer',
+    kind: 'Personal project',
+    tagline: 'Adding multiplayer to an existing game without rewriting it',
     problem:
-      'Recurring, low-judgement tasks were consuming engineering time that should have gone to design and delivery.',
+      'Deep Drop was a finished single-player 2D canvas game. Adding 2–4 player real-time multiplayer normally means rebuilding the game loop around a server — and losing the single-player experience in the process.',
     approach:
-      'Integrated OpenAI and Claude APIs into internal engineering workflows, with prompt design and guardrails tuned to each task so output was reviewable rather than blindly trusted.',
+      'Stood up a Node.js server using Colyseus for room management and state synchronisation over WebSockets, with server-authoritative shared state, room codes for private matches and a live leaderboard — layered onto the existing rendering, input and game-state systems rather than replacing them.',
     outcome:
-      'Repetitive work was automated out of the loop, improving day-to-day development efficiency across the team.',
-    stack: ['LLM APIs', 'OpenAI', 'Claude', 'Golang', 'Prompt Engineering'],
+      'A practical introduction to persistent-connection backends: rooms, concurrent clients, authoritative state and the ways real-time differs from request/response — with the original single-player game still intact.',
+    stack: ['JavaScript', 'Node.js', 'Colyseus', 'WebSockets', 'Vite'],
   },
 ];
 
@@ -293,28 +360,28 @@ export const education: Education[] = [
 
 export const achievements = [
   {
-    title: 'Delivered ahead of schedule, consistently',
-    body: 'Recognised across cross-functional teams for shipping features ahead of schedule through efficient system design and thorough code review.',
+    title: 'Migrated analytics at 100M+ row scale',
+    body: 'Moved ad reporting onto a new ClickHouse schema, changing a column type across tables of hundreds of millions of rows while dashboards and exports kept producing identical output.',
   },
   {
-    title: 'Reduced mean time to resolution',
-    body: 'Designed and rolled out the observability stack — structured logging, metrics and alerting — that measurably cut MTTR on production services.',
+    title: 'Gave a hot path its own service',
+    body: 'Extracted targeting and allowed-URL resolution from a legacy PHP endpoint into a standalone Go service backed by Redis, with a boundary and failure mode of its own.',
   },
   {
-    title: 'Mentored junior developers',
-    body: 'Coached junior engineers on system design, design patterns and code quality practices, raising the baseline of what the team shipped.',
+    title: 'Four modules ported, zero regressions',
+    body: 'Carried Publisher Management, Reporting, Action Logs and Manage Ads from V2 to V3 with every role check and validation rule preserved.',
   },
   {
-    title: 'Strong test coverage in production',
-    body: 'Maintained meaningful unit and integration test coverage across production services, so refactors stayed safe as systems grew.',
+    title: 'Built an LLM backend from scratch',
+    body: 'Wrote a self-hosted FastAPI inference service with token streaming, async PostgreSQL persistence, rolling context windows and per-request cost tracking.',
   },
   {
-    title: 'Applied LLM engineering, early',
-    body: 'Shipped RAG and vector-search systems and put LLM APIs into real internal workflows while most teams were still evaluating them.',
+    title: 'Fine-tuned a model without a GPU',
+    body: 'Built a complete CPU-only supervised fine-tuning and evaluation pipeline, trading model size and sequence length against the hardware actually available.',
   },
   {
-    title: 'Scaled through traffic spikes',
-    body: 'Built horizontally scalable services with Nginx load balancing and auto-scaling that absorbed spikes without user-visible degradation.',
+    title: 'Caught a silent training bug',
+    body: 'A dataset validation step surfaced zero-length completion labels that would have trained the model against empty targets while appearing to run correctly.',
   },
 ];
 

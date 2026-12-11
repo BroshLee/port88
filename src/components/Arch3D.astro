@@ -5,13 +5,13 @@
 const nodes = [
   // Modest z-lift: enough to read as floating, small enough that each panel
   // still visually lands on the rail it belongs to under the stage rotation.
-  { id: 'client', x: 11.0, y: 50.0, z: 14, title: 'Client', sub: 'HTTPS', note: 'Requests arrive over HTTPS from web and mobile clients.' },
-  { id: 'edge', x: 34.1, y: 50.0, z: 24, title: 'Nginx', sub: 'LB · autoscale', note: 'Nginx load balancing and auto-scaling absorb traffic spikes without degradation.' },
-  { id: 'svc-a', x: 60.8, y: 16.5, z: 34, title: 'Go service', sub: 'Gin · gRPC', note: 'Golang services with JWT auth, rate limiting and circuit breakers, talking over gRPC.' },
-  { id: 'svc-b', x: 60.8, y: 49.6, z: 34, title: 'Go service', sub: 'REST API', note: 'RESTful APIs designed for low latency and predictable failure behaviour.' },
-  { id: 'svc-c', x: 60.8, y: 82.7, z: 34, title: 'Laravel', sub: 'queues', note: 'Laravel services handling asynchronous work through message queues.' },
-  { id: 'cache', x: 88.5, y: 25.9, z: 22, title: 'Redis', sub: 'cluster', note: 'Distributed caching layer on a Redis cluster — fewer database hits, faster reads.' },
-  { id: 'db', x: 88.5, y: 73.4, z: 22, title: 'MySQL', sub: 'replicas', note: 'Indexed, query-tuned MySQL with read replicas and connection pooling.' },
+  { id: 'client', x: 11.0, y: 50.0, z: 14, title: 'Client', sub: 'HTTPS', note: 'Requests arrive over HTTPS from dashboard users and ad-serving traffic.' },
+  { id: 'edge', x: 34.1, y: 50.0, z: 24, title: 'Nginx', sub: 'reverse proxy', note: 'Nginx fronts the platform, terminating connections and routing to the right service.' },
+  { id: 'svc-a', x: 60.8, y: 16.5, z: 34, title: 'Go service', sub: 'targeting', note: 'Standalone Go HTTP service resolving targeting and allowed-URL logic, lifted out of a legacy PHP endpoint.' },
+  { id: 'svc-b', x: 60.8, y: 49.6, z: 34, title: 'Laravel', sub: 'VDO dashboard', note: 'PHP 8.1 / Laravel modules for publisher management and ad operations, over indexed MySQL with role-based access control.' },
+  { id: 'svc-c', x: 60.8, y: 82.7, z: 34, title: 'Reporting', sub: 'dashboards · CSV', note: 'Reporting and CSV exports aggregate analytics up to the granularity each interface expects.' },
+  { id: 'cache', x: 88.5, y: 25.9, z: 22, title: 'Redis', sub: 'config · floors', note: 'Redis holds publisher configuration, CPM floor data and lookup caches off the database.' },
+  { id: 'db', x: 88.5, y: 73.4, z: 22, title: 'ClickHouse', sub: '100M+ rows', note: 'Columnar analytics store for ad event data — tables holding hundreds of millions of rows.' },
 ];
 
 const edges = [
@@ -36,9 +36,9 @@ const shards = [
 
 <figure class="arch" data-arch>
   <figcaption class="sr-only">
-    Three-dimensional diagram of a request path: client to Nginx load balancer, fanning out to
-    Golang and Laravel services, which read from a Redis cluster and a MySQL primary with read
-    replicas.
+    Three-dimensional diagram of a request path: client to Nginx, fanning out to a Go targeting
+    service, a Laravel dashboard and a reporting layer, which read from Redis and a ClickHouse
+    analytics store.
   </figcaption>
 
   <div class="arch-viewport scene" data-arch-scene>

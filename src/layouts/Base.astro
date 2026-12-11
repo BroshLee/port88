@@ -36,8 +36,9 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
   sameAs: [PROFILE_URLS.github, PROFILE_URLS.linkedin],
   knowsAbout: [
-    'Golang', 'Node.js', 'Laravel', 'Microservices', 'Distributed Systems',
-    'Redis', 'MySQL', 'System Design', 'Retrieval-Augmented Generation',
+    'Go', 'Python', 'FastAPI', 'Laravel', 'ClickHouse', 'Redis', 'MySQL',
+    'PostgreSQL', 'Distributed Systems', 'System Design', 'Schema Migration',
+    'LLM Inference', 'Fine-Tuning', 'Retrieval-Augmented Generation', 'AdTech',
   ],
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Graphic Era Hill University' },
@@ -52,7 +53,6 @@ const jsonLd = {
   data-theme="dark"
   data-design={FIXED_DESIGN ?? 'ember'}
   data-design-mode={DESIGN_MODE}
-  class="no-js"
 >
   <head>
     <meta charset="utf-8" />
@@ -84,7 +84,6 @@ const jsonLd = {
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        root.classList.remove('no-js');
 
         const pick = () => (Math.random() < 0.5 ? 'ember' : 'winter');
         const valid = (d) => d === 'ember' || d === 'winter';
