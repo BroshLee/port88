@@ -1,0 +1,9 @@
+{
+  // Static Astro build served by Cloudflare Workers Static Assets.
+  // The worker name must match the existing service, or deploy creates a second one.
+  "name": "port88",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
